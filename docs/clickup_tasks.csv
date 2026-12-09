@@ -1,0 +1,11 @@
+Task Name,Description,Status,Priority,List,Tags,Area,Environment,Risk
+Investigate transient Gmail HttpError failures,Analyze failed fetch/apply messages and add targeted retry or clearer diagnostics,Open,High,Incidents,gmail;reliability,Gmail,Both,Medium
+Add explicit Telegram live/dry-run command,Allow an authorized user to request a one-off mode without editing .env,Open,High,Backlog,telegram;control,Telegram,Both,High
+Add failed-message retry command,Show failed message IDs and retry only pending failures from Telegram,Open,Normal,Backlog,telegram;reliability,Telegram,Local,Medium
+Backfill existing GitHub emails,Run an account A historical dry-run and review proposed GitHub labels,Open,Normal,Backlog,github;backfill,Gmail,Both,Medium
+Add service health alerts,Notify Telegram after repeated partial runs or scheduler stops,Open,Normal,Backlog,monitoring;operations,Runtime,Both,Medium
+Add Google Cloud secret management,Move optional server secrets out of the VM filesystem,Open,Normal,Backlog,security;gcp,Deployment,Google Cloud,High
+Create run-history dashboard,Expose counts and errors from SQLite in a small read-only dashboard,Open,Low,Backlog,dashboard;reporting,Runtime,Local,Low
+Review label taxonomy,Review labels and remove or rename categories that no longer match usage,Open,Low,Backlog,maintenance;labels,Gmail,Both,Low
+Verify laptop lid-close behavior,Confirm Windows stays awake with lid closed and bot continues polling,Open,High,Operations,power;local,Runtime,Local,Medium
+Review first live production run,Inspect the Telegram recap and Gmail changes after a live execution,Open,High,Operations,release;review,Runtime,Both,High

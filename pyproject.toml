@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmail-ai-telegram-bot"
+version = "0.1.0"
+description = "Conservative Gmail automation with OpenAI and Telegram"
+requires-python = ">=3.12"
+dependencies = [
+  "openai>=2,<3", "pydantic>=2.10,<3", "pydantic-settings>=2.7,<3",
+  "google-api-python-client>=2.160,<3", "google-auth-oauthlib>=1.2,<2",
+  "google-auth-httplib2>=0.2,<1", "httplib2>=0.22,<1",
+  "httpx>=0.28,<1", "filelock>=3.17,<4", "beautifulsoup4>=4.13,<5",
+  "tenacity>=9,<10", "tzdata>=2025.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+gmail-bot = "app.main:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

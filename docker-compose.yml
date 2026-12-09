@@ -1,0 +1,22 @@
+services:
+  gmail-bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/gmail_bot.db
+      GOOGLE_CLIENT_SECRET_FILE: /app/credentials/client_secret.json
+      GMAIL_ACCOUNT_A_TOKEN: /app/credentials/account_a_token.json
+      GMAIL_ACCOUNT_B_TOKEN: /app/credentials/account_b_token.json
+    volumes:
+      - ./data:/app/data
+      - ./credentials:/app/credentials
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 2m
