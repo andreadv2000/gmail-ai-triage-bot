@@ -301,10 +301,12 @@ def test_gmail_access_alert_is_sent_once_per_outage(setup):
     assert pipeline.db.get_setting("gmail_access_alert:account_a") is True
 
     pipeline.run()
-    assert sum(
-        "Accesso Gmail non disponibile" in call.args[0]
-        for call in telegram.send.call_args_list
-    ) == 1
+    assert (
+        sum(
+            "Accesso Gmail non disponibile" in call.args[0] for call in telegram.send.call_args_list
+        )
+        == 1
+    )
 
     failing["account_a"] = False
     pipeline.run()
@@ -312,10 +314,12 @@ def test_gmail_access_alert_is_sent_once_per_outage(setup):
 
     failing["account_a"] = True
     pipeline.run()
-    assert sum(
-        "Accesso Gmail non disponibile" in call.args[0]
-        for call in telegram.send.call_args_list
-    ) == 2
+    assert (
+        sum(
+            "Accesso Gmail non disponibile" in call.args[0] for call in telegram.send.call_args_list
+        )
+        == 2
+    )
 
 
 def test_access_alert_retries_delivery_but_ignores_transient_refresh_errors(setup):

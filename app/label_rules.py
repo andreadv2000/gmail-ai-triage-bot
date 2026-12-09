@@ -136,7 +136,8 @@ def filter_labels(account: Account, email: Email, labels: list[str]) -> list[str
     filtered = [
         label
         for label in labels
-        if label in account.labels and LABEL_PATTERNS.get(label, EMPTY_PATTERN).search(text)
+        if label in account.labels
+        and LABEL_PATTERNS.get(label, EMPTY_PATTERN).search(text)
         and not (account.id == "account_b" and label == "Lavoro e carriera" and not outlier)
     ]
     # A pure authentication notice must not inherit a topic from a referenced

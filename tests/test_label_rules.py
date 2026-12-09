@@ -87,8 +87,14 @@ def test_outlier_rule_applies_to_university_account_without_relabeling_other_job
 def test_access_security_notice_detection():
     email = Email("m1", 0, subject="New sign-in to your account")
     result = Classification(
-        message_id="m1", labels=["Sicurezza & Account"], action_required=False,
-        keep=True, promotional=False, promotional_confidence=0, protected_content=True,
-        summary="Sign-in", reasoning_summary="Access notice",
+        message_id="m1",
+        labels=["Sicurezza & Account"],
+        action_required=False,
+        keep=True,
+        promotional=False,
+        promotional_confidence=0,
+        protected_content=True,
+        summary="Sign-in",
+        reasoning_summary="Access notice",
     )
     assert is_access_security_notice(email, result)

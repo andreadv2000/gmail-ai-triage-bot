@@ -78,5 +78,9 @@ def test_configure_commands_publishes_menu():
     with httpx.Client(transport=httpx.MockTransport(respond)) as client:
         TelegramBot(Settings(_env_file=None, telegram_chat_id="123"), client).configure_commands()
     assert [item["command"] for item in captured[0]["commands"]] == [
-        "check", "run", "status", "last", "help"
+        "check",
+        "run",
+        "status",
+        "last",
+        "help",
     ]
